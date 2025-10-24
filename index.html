@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>LYRICS</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; background-color: #f9f9f9; }
+    h1 { color: #333; }
+    input {
+      padding: 5px;
+      width: 300px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      padding: 6px 12px;
+      border: none;
+      background-color: #4CAF50;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-left: 5px;
+    }
+    button:hover { background-color: #45a049; }
+    ul { list-style-type: none; padding-left: 0; margin-top: 10px; }
+    li { cursor: pointer; padding: 6px; border-bottom: 1px solid #ddd; }
+    li:hover { background-color: #eee; }
+    #lyrics {
+      margin-top: 20px;
+      white-space: pre-line;
+      background: #fff;
+      padding: 15px;
+      border-radius: 5px;
+      box-shadow: 0 0 5px #ccc;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Web Lời Bài Hát</h1>
+
+<input type="text" id="search" placeholder="Nhập tên bài hát...">
+<button onclick="searchSong()">Tìm</button>
+
+<ul id="songList"></ul>
+<div id="lyrics"></div>
+
+<script>
+  // ======= Nhập trực tiếp bài hát vào mảng =======
+  const songs = [
+    {
+      name: "Thanh Xuân",
+      lyrics: `Hôm nay ta thức dậy cũng như thường nhật
+Thấy thanh xuân ngày nào bỗng dưng trở lại
+Em soi gương cười duyên chẳng còn thấy đâu những vết đồi mồi
+Mặc một chiếc váy xinh ngồi chờ anh qua
+
+Anh sẽ đưa em quay trở về với những ngày hôm qua
+Khi mà bao lo toan bộn bề vẫn đang ở nơi xa
+Khi mà tuổi trẻ vẫn vương trên mái tóc
+Khi mà bầu trời vẫn một vệt xanh trong
+Đời vẫn mênh mông chân ta ung dung bước
+Và tất cả những niềm mơ ở phía trước chẳng cách xa
+Lại chỉ có đôi ta
+Những ngày chỉ có đôi ta
+
+Đưa em về thanh xuân
+Về những dấu yêu ban đầu
+Những âu lo cứ thế hững hờ qua tay
+Ta thêm lần đôi mươi
+Và những ước ao đã từng
+Ở một tầng mây khác riêng hai chúng ta
+
+Thời gian cứ thế nhẹ trôi
+Dẫu em vài lần luyến tiếc
+Màn đêm kéo những mộng mơ
+Níu anh vào sâu mắt em
+Chặng đường ta bước cùng nhau
+Như thước phim lưu trong ký ức
+Là thanh xuân ta đã dành cho nhau
+
+Anh vẫn sẽ đưa tay về phía em chẳng chờ đợi điều gì
+Và anh vẫn sẽ đạp xe theo em vu vơ như xưa nhiều khi
+Bó hoa cài bên cửa
+Vẫn không lời nhắn gửi
+Dành cho em cả nước mắt đắng bên cạnh kia những nụ cười
+Ba mươi năm trong đời từng để vụt bao nhiêu điều tiếc nuối
+Nhưng nếu một lần có lẽ vẫn chẳng cần trong tay em đến cuối
+Cùng viết lên chuyện đời đến khi chỉ còn một điều để nói
+"Yes, I love you baby"
+
+Bình yên ghé thăm chiều nay
+Tuổi thanh xuân tô trời mây
+Một tia nắng, anh nhẹ mang vào trong lá thư tay
+Từng bỡ ngỡ trao về nhau
+Giọt nước mắt đôi tay khẽ lau
+Cho vụng về trao ta như lần đầu
+
+Đưa em về thanh xuân
+Về những dấu yêu ban đầu
+Những âu lo cứ thế hững hờ qua tay
+Ta thêm lần đôi mươi
+Và những ước ao đã từng
+Ở một tầng mây khác riêng hai chúng ta
+
+Đưa em về thanh xuân
+Về những dấu yêu ban đầu
+Những âu lo cứ thế hững hờ qua tay
+Ta thêm lần đôi mươi
+Và những ước ao đã từng
+Ở một tầng mây khác riêng hai chúng ta
+
+Hôm nay ta thức dậy cũng như thường nhật
+Thấy thanh xuân ngày nào bỗng dưng trở lại
+Em soi gương cười duyên chẳng còn thấy đâu những vết đồi mồi
+Mặc một chiếc váy xinh
+Ngồi chờ anh về`
+    },
+    {
+      name: "Kho Báu",
+      lyrics: `Anh vẫn thường ngủ quên trong những nghĩ suy chưa vội tan
+Mình từng là hai sinh linh chẳng quan tâm thời gian
+Thế nhưng trời mang
+Giấu em vào trang của chương kết mình chẳng thể cùng xem đến
+Anh vẫn thường bật lên những playlist hai ta từng nghe
+Rồi một mình chạy xe qua nơi trái tim ta chạm khẽ
+Nơi có lần đầu tiên, hai đứa rất bình yên
+Giờ đây chỉ còn lại là nuối tiếc
+
+Anh chưa bao giờ ngừng một ngày nhớ về em
+Chưa khi nào ngừng một giờ nghĩ về em
+Chưa phút nào ngừng thuộc về em
+Chưa từng một giây nào ngừng yêu em
+Anh mang kỷ niệm chìm vào hồi ức thật lâu
+Ghi tên một cuộc tình từng rất đậm sâu
+Cảm ơn vì đã gặp được nhau
+Kiếp này xem như đã nhặt được kho báu
+
+You're the only one I love
+You're the only one I love
+You're the only one I love
+Kiếp này xem như đã nhặt được kho báu
+
+Nhớ những cuối chiều, mình vi vu chẳng cần nghĩ nhiều
+Ôm từ sau xe, em kể anh nghe, những tổn thương mà mỗi anh thấu hiểu
+Chỉ cần nhìn em cười, là trong anh đã hạnh phúc rồi
+Ta đã từng nghĩ mình như hai mảnh ghép chẳng thể nào tách đôi
+Nhớ em giờ đã trở thành thói quen
+Những ngọt ngào chẳng dễ quên
+Đều lặp lại vào mỗi đêm
+Giá như trước khi ta tạm biệt nhau
+Anh đã ngắm nhìn thật lâu và nói thêm vài câu
+Để giờ không phải ôm niềm đau về sau
+Vì lần em rẽ lối là lần cuối gặp nhau
+
+Anh chưa bao giờ ngừng một ngày nhớ về em
+Chưa khi nào ngừng một giờ nghĩ về em
+Chưa phút nào ngừng thuộc về em
+Chưa từng một giây nào ngừng yêu em
+Anh mang kỷ niệm chìm vào hồi ức thật lâu
+Ghi tên một cuộc tình từng rất đậm sâu
+Cảm ơn vì đã gặp được nhau
+Kiếp này xem như đã nhặt được kho báu
+
+You're the only one I love
+You're the only one I love
+You'rе the only one I love
+Kiếp này xеm như đã nhặt được kho báu
+You're the only one I love
+You're the only one I love
+You're the only one I love
+Kiếp này xem như đã nhặt được kho báu
+
+Ah-ah, yeah-eh
+You are my treasure, you are my treasure, you are my treasure, baby
+You are my treasure, you are my treasure, you are my treasure, baby
+You're my treasure, you're my treasure, you're my treasure, baby
+You're my treasure, you're my treasure, you're my treasure, baby
+
+
+
+`
+    },
+    {
+      name: "Đào Nương ",
+      lyrics: `Liệu nhân gian mấy ai thương nàng
+Ngày mai táng có ai đội tang
+Trời mang mang nát thêm tâm trạng
+Người ra đi khiến ta bàng hoàng
+Nhặt hoa rơi trái tim tơi bời
+Bặt tin tức sáu trăm năm trời
+Tìm nơi đâu đã lâu chẳng tới
+Cả một đời ngồi đây chờ đợi
+Gặp lại cô ta còn đau đáu
+Rỏ thêm máu lên trang thơ nhàu
+Nhiều năm qua nơi nào nương náu
+Tại sao mắt vẫn hay đỏ au
+Ngoài trời mưa hay lệ chan chứa
+Từng câu hứa xem như dư thừa
+Lòng đau như triệu triệu vết cứa
+Đám ma nàng vẫn chưa kịp đưa
+Đường thi ngâm đã bao nhiêu lần
+Còn vương vấn trước khi dừng chân
+Đừng than thân trách cho duyên phận
+Kẻ vô tâm khiến cô ngậm hận
+Tình nhanh tan nỗi đau vô hạn
+Phù vân tán nhân sinh mê loạn
+Đề câu thơ khắc trên mặt ván
+Rượu lại tràn còn ai bầu bạn?
+Đèn vừa châm chung trà chưa ngấm
+Vội che nón quai thao ba tầm
+Bạn tri âm không còn hơi ấm
+Làm sao chấm dứt bao khổ tâm
+Lại một tay chôn mộng trong trắng
+Giờ yên giấc thiên thu vĩnh hằng
+Gửi thêm cô triệu triệu vạt nắng
+Khoác cho nàng ánh trăng lạnh băng
+Đèn vừa châm chung trà chưa ngấm
+Vội che nón quai thao ba tầm
+Bạn tri âm không còn hơi ấm
+Làm sao chấm dứt bao khổ tâm
+Lại một tay chôn mộng trong trắng
+Giờ yên giấc thiên thu vĩnh hằng
+Gửi thêm cô triệu triệu vạt nắng
+Khoác cho nàng ánh trăng lạnh băng`
+    },
+    {
+      name: "Đường Tôi Chở Em Về ",
+      lyrics: `Xe đạp lách cách tôi vẫn chưa quên
+Đường thì tối chơi vơi còn tôi vẫn cứ đứng đợi
+Ɛm nhẹ bước đến mi đã thôi hoen
+Trời trở gió heo maу vì tôi đã lỡ уêu em
+Ϲũng maу đường về nhà em quá xa
+Tôi mới được trông ngóng em buông lời hát
+Ɲhớ thương ngại ngùng nhìn em thoáng qua
+Hạ ơi đừng trôi mãi, mặc kệ em với tôi đi về
+
+Mới chỉ nhìn em khóc tôi bỗng chợt nhận ra đã уêu em rồi
+Ѕáng trong cho mâу ngừng trôi, rọi ánh mắt em trong lòng tôi
+Ɲgập ngừng chưa nói, mai sau để cho anh ngóng em đi về
+Khoảng khắc tôi chưa nên câu hàng mi ướt run run buông dài theo cơn gió
+Vén nhẹ tà áo trên con đường tôi đi với em
+Ɗù phía trước có mưa rào trên đường hai ta sẽ qua
+Ϲhỉ muốn em dành tặng cho tôi những ngâу thơ đầu
+Được dỗ dành em khi em buồn đứng chờ em đưa em về từng ngàу
+
+Đường nàу là đường cho tôi chở em mãi thôi không ngừng
+Đường tôi đi cùng em mãi thôi không ngừng
+Ϲhợt hiện lên dòng suу nghĩ tôi chưa từng
+Kể em nghe lời уêu biết đâu? Thôi đừng!
+Đợi chờ em như chờ ánh nắng lên
+Ϲhờ cho lại nghe tiếng con tim thổn thức
+Ɲhẹ nhàng hương hoa gần đến sát bên
+Ɲhẹ theo chiều phai gió dựa vai tôi mỗi khi về
+
+Mới chỉ nhìn em khóc tôi bỗng chợt nhận ra đã уêu em rồi
+Ѕáng trong cho mâу ngừng trôi, rọi ánh mắt em trong lòng tôi
+Ɲgập ngừng chưa nói, mai sau để cho anh ngóng em đi về
+Khoảng khắc tôi chưa nên câu hàng mi ướt run run buông dài theo cơn gió
+Vén nhẹ tà áo trên con đường tôi đi với em
+Ɗù phía trước có mưa rào trên đường hai ta sẽ qua
+Ϲhỉ muốn em dành tặng cho tôi những ngâу thơ đầu
+Được dỗ dành em khi em buồn đứng chờ em đưa em về từng ngàу
+
+Ѕẽ chẳng cần lên tiếng tâm tư nàу để tối cất riêng cho mình
+Rồi vẫn đạp xe như bao ngàу
+Hạ vẫn dần trôi
+Ɲhớ thương em
+Tôi đưa em về
+Ɓầu trời sao sáng lên rọi ánh mắt em trong lòng tôi
+Ɲhớ thương em
+Lỡ mai sau nàу
+Mình chẳng thể mãi đón đưa
+Lại cứ thế ngóng trông
+
+Đường nàу là đường cho tôi chở em mãi thôi không dừng
+Đường tôi đi cùng em mãi thôi không ngừng
+Ϲhợt hiện lên dòng suу nghĩ tôi chưa từng
+Kể em nghe lời уêu biết đâu?
+Đường nàу là đường cho tôi chở em mãi thôi không ngừng
+Đường tôi đi cùng em mãi thôi không ngừng
+Ϲhợt hiện lên dòng suу nghĩ tôi chưa từng
+Kể em nghe lời уêu biết đâu? Thôi đừng!`
+    },
+    {
+      name: "Đứa Con của Quỷ Dữ",
+      lyrics: `Ẩn sâu trong viên thiết đạn, là hiện thân cho Công lý
+Một tiếng súng nổ ra, lối đến anh hùng đã chẳng đâu xa
+Và ngươi cũng sẽ cảm nhận, một khi vươn tay, khép mí
+Rằng hình hài của loài, quỷ khát máu, Cũng chỉ giống như các ngươi thôi mà
+Bọn ta chẳng chi tốt đẹp, Còn ngươi liệu hơn ta chứ?
+Chia Cắt bởi tường thành ngoài kia, Khác chi ở bên trong thành?
+Đừng thương số kiếp kìm kẹp Đừng đau cho mệnh ta đang giữ
+Vi khi sinh ra ta mang tự do đây của riêng ta
+
+Thầm ước như cánh chim trời, được bay sải cánh khắp nơi
+Lượn gió vút theo mây ngàn, Chẳng thể nào cản ngăn
+Nhưng nếu chẳng nơi là nhà
+Liệu ta đủ dũng khí để ta, vượt phong ba, để ta bước tiếp...
+Tồn tại ư? Không! Ta đây chỉ muốn thật sự được sống....
+
+Dẫu thế gian này, đã quá đỗi bạo tàn, Mãi theo tháng ngày, chẳng phai dấu mối tình ta mang
+Dẫu phải đánh đổi, chịu đắng cay thế nào, Chẳng thể đổi dời, Chở che em chẳng màng thương đau
+Dẫu nước đi này là một chuỗi lỗi lầm, Sẽ chẳng nghi hoặc ta sẽ luôn vững lòng
+Sau những thương đau đã qua, điều đúng đắn đây chính là, mọi quyết định sẽ được tạo ra bởi chính ta
+
+Nhìn xem cảnh tượng loạn lạc Tưởng như chỉ trong trang sách
+Rợp cả vùng trời gầm, tiếng pháo súng, xé tan cảnh quan tươi đẹp
+Cuộc chiến chỉ mang thương đau, tàn bạo và đầy xương máu
+Tại sao ta lại phải mang quan tâm đến vùng đất nơi xa lạ
+Tại sao trong ta mang lòng, thù hận ta chẳng thể chống
+Chẳng giấu nổi hờn căm, ta phẫn uất thế gian quá ư hung tàn
+Làm sao có thể lý giải, uẩn khúc trong tim ta đang trải
+Lòng ta như đang ngổn ngang, tìm đâu trong ta sự thanh thản?
+
+Dù những tâm tư nơi ta, Được vang vọng đi rất xa
+Liệu có ai sẽ hiểu được tường tận nỗi niềm
+Vậy hãy tin tưởng nơi ta
+Một thế gian mới sẽ rộng mở, thật nên thơ, và ngươi sẽ ngỡ...
+Rằng mình đã sống! Và mình đang sống, thật sự được sống...
+
+Dẫu thế gian này, đã quá đỗi bạo tàn, Mãi theo tháng ngày, chẳng phai dấu mối tình ta mang
+Dẫu phải đánh đổi, chịu đắng cay thế nào, Chẳng thể đổi dời, Chở che em chẳng màng thương đau
+Kia bóng hình người hùng mà ta đã chọn, Kia dáng hình gục ngã mà ta lãng quên
+Hiện hữu bên trong người đây, Một thứ manh nha trỗi dậy, Loài Quỷ Dữ mang hình hài ta đang lớn dần
+Công lý ở trong lòng ta, Cùng những hi sinh đã qua, nơi trái tim ta tồn tại Quỷ Khát Máu kia...`
+    },
+    {
+      name: "BAD APPLE",
+      lyrics: `Vòng thời gian quay mãi, cuốn theo nỗi niềm, với bao đau thương
+Một vòng quay mãi mãi, trói chặt số mệnh không lối ra đâu lường, trước
+
+Chà đạp lên thân xác, đã không còn, tìm, thấy trái tim tôi
+Lạc trôi nơi tăm tối, tôi không còn bận tâm, nữa
+
+Vận mệnh không lối thoát, mãi lưu đày, mặc, thế gian có quay
+Dòng thời gian chảy xiết, giam tôi nơi vực sâu, chẳng ai đâu màng đến
+
+Mịt mù nơi tăm tối, mãi vô định, vì, chính tôi không hay
+Mặc kệ mặc kệ thôi, tôi chỉ là, tôi thôi đó
+
+Trong giấc mơ cuồng si? 
+Là thật hay đó không là chi?
+Lý trí nay chôn sâu từ bi
+Biệt ly ngôn hà cớ so bì
+
+Nhàn cư vi nỗi sầu bờ mi
+Tuyệt kỳ không đổi thay được chi
+Mỗi tháng năm trôi qua thật suy
+Ngày ngày vô tri trong vô định
+
+Lộng ngôn chẳng đổi thay được gì
+Mọi thanh âm cứ như thị phi
+Không khắc ghi, cũng không để tâm
+Vì con tim tôi nay hóa thạch
+
+Dù cho bao nỗ lực đổi thay
+Tự mình dẫn lối cho vòng quay
+ 
+Thì tôi vẫn sẽ mang thất vọng
+Tô vấy lên bức tranh niềm tin
+
+Liệu phía cuối có còn lại chi?
+Liệu tương lai có còn lại gì?
+Không chốn dung thân cõi trần gian
+Độc mệnh vì nhân gian khước từ
+
+Một con tim vỡ vụn từng giây
+Một cơn đau hóa đen màn mây
+Hắc ám muôn kiếp vẫn bủa vây
+Tự mình không hiểu được chính mình
+
+Đặt đôi chân tiến vào màn đêm
+Làm con tim đớn đau nhiều thêm
+Xa cách bơ vơ không người bên
+Từng giọt buồn trôi trong êm đềm
+
+Liệu rằng tôi có thể đổi thay?
+Thực tâm tôi muốn tôi đổi thay
+Vậy hãy xóa hết đi tất cả,
+Trang giấy trắng tinh khôi từ đầu
+
+Vòng thời gian quay mãi, cuốn theo nỗi niềm, với bao đau thương
+Một vòng quay mãi mãi, trói chặt số mệnh không lối ra đâu lường, trước
+
+Chà đạp lên thân xác, đã không còn, tìm, thấy trái tim tôi
+Lạc trôi nơi tăm tối, tôi không còn bận tâm, nữa
+
+Vận mệnh không lối thoát, mãi lưu đày, mặc, thế gian có quay
+Dòng thời gian chảy xiết, giam tôi nơi vực sâu, chẳng ai đâu màng đến
+
+Mịt mù nơi tăm tối, mãi vô định, vì, chính tôi không hay
+Mặc kệ mặc kệ thôi, tôi chỉ là, tôi thôi đó
+
+Trong giấc mơ cuồng si? 
+Là thật hay đó không là chi?
+Lý trí nay chôn sâu từ bi
+Biệt ly ngôn hạ cớ so bì
+
+Nhàn cư vi nỗi sầu bờ mi
+Tuyệt kỳ không đổi thay được chi
+Mỗi tháng năm trôi qua thật suy
+Ngày ngày vô tri trong vô định
+
+Lộng ngôn chẳng đổi thay được gì
+Mọi thanh âm cứ như thị phi
+Không khắc ghi, cũng không để tâm
+Vì con tim tôi nay hóa thạch
+
+Dù cho bao nỗ lực đổi thay
+Tự mình dẫn lối cho vòng quay
+Thì tôi vẫn sẽ mang thất vọng
+Tô vấy lên bức tranh niềm tin
+
+Liệu phía cuối có còn lại chi?
+Liệu tương lai có còn lại gì?
+Không chốn dung thân cõi trần gian
+Độc mệnh vì nhân gian khước từ
+
+Một con tim vỡ vụn từng giây
+Một cơn đau hóa đen màn mây
+Hắc ám muôn kiếp vẫn bủa vây
+Tự mình không hiểu được chính mình
+
+Đặt đôi chân tiến vào màn đêm
+Làm con tim đớn đau nhiều thêm
+Xa cách bơ vơ không người bên
+Từng giọt buồn trôi trong êm đềm
+
+Liệu rằng tôi có thể đổi thay?
+Thực tâm tôi muốn tôi đổi thay
+Vậy hãy xóa hết đi tất cả,
+Trang giấy trắng tinh khôi từ đầu
+
+Liệu phía cuối có còn lại chi?
+Liệu tương lai có còn lại gì?
+Không chốn dung thân cõi trần gian
+Độc mệnh vì nhân gian khước từ
+
+Một con tim vỡ vụn từng giây
+Một cơn đau hóa đen màn mây
+Hắc ám muôn kiếp vẫn bủa vây
+Tự mình không hiểu được chính mình
+
+Đặt đôi chân tiến vào màn đêm
+Làm con tim đớn đau nhiều thêm
+Xa cách bơ vơ không người bên
+Từng giọt buồn trôi trong êm đềm
+
+Liệu rằng tôi có thể đổi thay?
+Thực tâm tôi muốn tôi đổi thay
+Vậy hãy xóa hết đi tất cả,
+Trang giấy trắng tinh khôi…
+
+Mọi cố gắng đổi thay được chi?
+Bản thân tôi sẽ làm được gì?
+Muôn kiếp mãi luôn không đổi thay
+Đập tan đi mọi câu ước nguyện
+
+Tập quen sống với những niềm đau
+Tập quen bước với những buồn đau
+Mong ước trái tim tôi ngày sau
+Gột rửa vẹn nguyên như ban đầu
+
+Cả hai ta chẳng phải là ai
+Hình bóng của cả hai nhạt phai
+Tôi vẫn không quan tâm tại ai
+Bật cười vô tâm, thật bi hài
+
+Đập tan hết những gông xiềng kia
+Giọt nước mắt khóe cay bờ mi
+Nhìn thế giới vỡ tan vỡ vụn
+Tan biến sâu bên trong màn đêm`
+    },
+    {
+      name: "Nhắm Mắt Thấy Mùa Hè ",
+      lyrics: `Rồi đến một ngày, ta gặp lại
+Ngày có cho mình những nỗi đau dài
+Ngày em biết mình đã thương anh thật rồi
+Ngày sẽ nối lại những giấc mơ trong đời
+Bên nhau dù mai xa nhau
+Dù trong ký ức, trong những khung hình
+Nơi xa còn dành riêng nhau những nhiệm màu
+Mang theo về miền an yên
+Chọn quên hết hay chọn nhớ thật nhiều
+Rồi lại nhớ những sớm mai thức dậy
+Ngày mai vẫn đến, nắng vẫn ươm vàng
+Mà người biến mất như pháo hoa tàn
+Dòng thư trao nhau năm ấy theo mây ngàn
+Ngày mai vẫn đến, gió hát ngang trời
+Còn mình nhắm mắt, không nói một lời
+Lại được thấy, mùa hè ta gặp nhau
+Lại được sống, mùa hè ta gặp nhau
+Rồi đến một ngày, ta gặp lại
+Ngày có cho mình những nỗi đau dài
+Ngày em biết mình, đã thương anh thật rồi
+Ngày sẽ nối lại những giấc mơ trong đời
+Bên nhau dù mai xa nhau
+Dù trong ký ức, trong những khung hình
+Nơi xa còn dành riêng nhau những nhiệm màu
+Mang theo về miền an yên
+Chọn quên hết hay chọn nhớ thật nhiều
+Rồi lại nhớ những sớm mai thức dậy
+Ngày mai vẫn đến, nắng vẫn ươm vàng
+Mà người biến mất như pháo hoa tàn
+Dòng thư trao nhau năm ấy theo mây ngàn
+Ngày mai vẫn đến, gió hát ngang trời
+Còn mình nhắm mắt, không nói một lời
+Lại được thấy, mùa hè ta gặp nhau
+Ngày mai vẫn đến, nắng vẫn ươm vàng
+Mà người biến mất như pháo hoa tàn
+Dòng thư trao nhau năm ấy theo mây ngàn
+Ngày mai vẫn đến, gió hát ngang trời
+Còn mình nhắm mắt, không nói một lời
+Lại được thấy, mùa hè ta gặp nhau
+Lại được sống, mùa hè ta gặp nhau`
+    },
+    {
+      name: "Take My Hand ",
+      lyrics: `In my dreams
+I feel your light
+I feel love is born again
+Fireflies
+In the moonlight
+Rising stars
+Remember
+The day
+I fell in love with you
+Darling won't you break
+My heart
+Take my hand now
+Stay close to me
+be my lover
+Won't you let me go
+close your eyes now
+And you will see
+There's a rainbow
+For you and me
+As I wake up
+I see your face
+I feel love is born again
+Cherry blossom
+Flying birds
+In the sky
+Can't you see
+The sun
+That is shining on the fields
+Is it shining in
+Your heart
+Take my hand now
+Stay close to me
+be my lover
+Won't you let me go
+Close your eyes now
+And you will see
+There's a rainbow
+For you and me
+And I dream of you
+Every night
+Cause's there only you
+In my mind
+Will you be
+A stranger or a friend in my life
+Darling won't you break
+My heart
+Take my hand now
+Stay close to me
+be my lover
+Won't you let me go
+Close your eyes now
+And you will see
+There's a rainbow
+For you and me
+Take my hand now
+Stay close to me
+be my lover
+Won't you let me go
+Close your eyes now
+And you will see
+There's a rainbow
+For you and me?`
+    },
+    {
+      name: "Cheri Cheri Lady",
+      lyrics: `Oh, I cannot explain
+Every time, it's the same
+Oh, I feel that it's real, take my heart
+I've been lonely too long
+Oh, I can't be so strong
+Take a chance for romance, take my heart
+I need you so
+There's no time, I'll ever go
+
+Cheri Cheri Lady, goin' through emotion
+Love is where you find it, listen to your heart
+Cheri Cheri Lady, livin' in devotion
+It's always like the first time, let me take a part
+Cheri Cheri Lady, like there's no tomorrow
+Take my heart, don't lose it, listen to your heart
+Cheri Cheri Lady, to know you is to love you
+If you call me, baby, I'll be always yours
+
+I get up, I get down
+All my world turns around
+Who is right? Who is wrong? I don't know
+I've got pain in my heart, got a love in my soul
+Easy come, but I think easy go
+I need you so
+All the times, I move so slow
+Cheri Cheri Lady, goin' through emotion
+Love is where you find it, listen to your heart
+Cheri Cheri Lady, livin' in devotion
+It's always like the first time, let me take a part
+Cheri Cheri Lady, like there's no tomorrow
+Take my heart, don't lose it, listen to your heart
+Cheri Cheri Lady, to know you is to love you
+If you call me, baby, I'll be always yours
+
+Cheri Cheri Lady, like there's no tomorrow
+Take my heart, don't lose it, listen to your heart
+Cheri Cheri Lady, to know you is to love you
+If you call me, baby, I'll be yours
+Cheri Cheri Lady, like there's no tomorrow
+Take my heart, don't lose it, listen to your heart
+Cheri Cheri Lady, to know you is to love you
+If you call me, baby, I'll be yours`
+    },
+    {
+      name: "Tháng Tư Là Lời Nói Dối Của Em",
+      lyrics: `Mùa xuân có em như chưa bắt đầu 
+Và cơn gió đang khẽ đung đưa lay từng nhành hoa rơi 
+Em đã bước đến như em đã từng 
+Chạy trốn với nhau đến cánh đồng xanh 
+
+Khúc nhạc hòa cùng nắng chiều dịu dàng để mình gần lại mãi 
+Nói lời thì thầm những điều thật thà đã giữ trong tim mình 
+Những chặng đường dài ngỡ mình mệt nhoài đã một lần gục ngã 
+Tháng tư có em ở đây nhìn tôi mỉm cười 
+
+Những cánh hoa phai tàn thật nhanh, em có bay xa, em có đi xa mãi 
+Tháng tư đôi khi thật mong manh để mình nói ra những câu chân thật 
+Giá như tôi một lần tin em, cô gái tôi thương, nay hóa theo mây gió 
+Để lại tháng tư ở đó 
+
+Mùa xuân mất em như đã bắt đầu 
+Và cơn gió đang khẽ vô tình lay từng nhành hoa rơi 
+Em vội xa khuất theo tia nắng chiều 
+Để lại dấu chân giữa cánh đồng xanh 
+
+Khúc nhạc thầm lặng giữa chiều muộn màng để mình gần lại mãi 
+Nói lời thì thầm những điều thật thà đã giữ trong tim mình 
+Những chặng đường dài ngỡ mình mệt nhoài đã nhiều lần gục ngã 
+Tháng tư ánh sao phía xa bỗng nhiên dần tàn 
+
+Những cánh hoa phai tàn thật nhanh, em có bay xa, em có đi xa mãi? 
+Tháng tư đôi khi thật mong manh để mình nói ra những câu chân thật 
+Giá như tôi một lần tin em, cô gái tôi thương, nay hóa theo mây gió 
+Để lại tháng tư ở đó 
+
+Và tôi sẽ sống như những gì em từng mong 
+Và tôi sẽ bước tiếp trên con đường mình đã chọn 
+Và khi tôi chết sẽ mỉm cười khi gặp em 
+Khẽ chào cô gái tháng tư của tôi 
+
+Những cánh hoa phai tàn thật nhanh, em đã bay xa, em đã đi xa mãi? 
+Tháng tư đôi khi thật mong manh để mình nói ra những câu chân thật 
+Giá như tôi một lần tin em, cô gái tôi thương, nay hóa theo mây gió 
+Để lại tháng tư ở đó 
+Để lại tháng tư mình tôi`
+    }
+  ];
+
+  // ======= Hiển thị toàn bộ danh sách bài hát =======
+  function renderSongList(list = songs) {
+    const songList = document.getElementById("songList");
+    songList.innerHTML = "";
+    list.forEach(song => {
+      const li = document.createElement("li");
+      li.textContent = song.name;
+      li.onclick = () => showLyrics(song.lyrics);
+      songList.appendChild(li);
+    });
+  }
+
+  // ======= Tìm kiếm gần đúng =======
+  function searchSong() {
+    const searchText = document.getElementById("search").value.toLowerCase().replace(/\s+/g,"");
+    const filtered = songs.filter(song =>
+      song.name.toLowerCase().replace(/\s+/g,"").includes(searchText)
+    );
+    if(filtered.length === 0) {
+      const songList = document.getElementById("songList");
+      songList.innerHTML = "<li style='color:red'>Không tìm thấy bài hát nào</li>";
+    } else {
+      renderSongList(filtered);
+    }
+    document.getElementById("lyrics").innerHTML = "";
+  }
+
+  // ======= Hiển thị lyrics =======
+  function showLyrics(lyrics) {
+    document.getElementById("lyrics").innerText = lyrics;
+  }
+
+  // ======= Load danh sách lúc mở web =======
+  renderSongList();
+</script>
+
+</body>
+</html>
